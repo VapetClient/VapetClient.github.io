@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VapetClient — Мощный клиент для Minecraft</title>
+    <!-- Place these tags in your HTML head section -->
+    <link rel="icon" type="image/x-icon" href="imgs/favicon.ico">
+    <link rel="icon" type="image/png" sizes="16x16" href="imgs/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="imgs/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="imgs/favicon-48x48.png">
+    <link rel="icon" type="image/png" sizes="64x64" href="imgs/favicon-64x64.png">
+    <link rel="icon" type="image/png" sizes="128x128" href="imgs/favicon-128x128.png">
+    <link rel="icon" type="image/png" sizes="256x256" href="imgs/favicon-256x256.png">
+    <link rel="icon" type="image/svg+xml" href="imgs/favicon.svg">
+    <link rel="apple-touch-icon" sizes="192x192" href="imgs/android-chrome-192x192.png">
+    <link rel="manifest" href="imgs/site.webmanifest">]
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        /* Основные цвета */
+        :root {
+            --orange: #FF8C00;
+            --orange-light: #FFA500;
+            --dark: #080808;
+            --dark-gray: #121212;
+            --dark-card: #181818;
+        }
+
+        /* Неоновые эффекты */
+        .neon-orange {
+            text-shadow: 0 0 10px var(--orange), 0 0 20px var(--orange), 0 0 40px var(--orange);
+        }
+
+        .neon-box-orange {
+            box-shadow: 0 0 15px rgba(255, 140, 0, 0.5), 0 0 30px rgba(255, 140, 0, 0.3);
+        }
+
+        /* Градиентный текст */
+        .gradient-text {
+            background: linear-gradient(135deg, var(--orange), #FFFFFF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Глитч эффект */
+        .glitch {
+            position: relative;
+            animation: glitch 3s infinite;
+        }
+
+        @keyframes glitch {
+            0%, 90%, 100% { transform: translate(0); }
+            92% { transform: translate(-2px, 1px); }
+            94% { transform: translate(2px, -1px); }
+            96% { transform: translate(-1px, 2px); }
+            98% { transform: translate(1px, -2px); }
+        }
+
+        /* Анимация появления */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Плавающая анимация */
+        .float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Пульсация */
+        .pulse {
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        /* Фоновые частицы */
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--orange);
+            border-radius: 50%;
+            animation: rise 8s infinite ease-in;
+            opacity: 0;
+        }
+
+        @keyframes rise {
+            0% { opacity: 0; transform: translateY(100vh) scale(0); }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { opacity: 0; transform: translateY(-10vh) scale(1); }
+        }
+
+        /* Карточки */
+        .feature-card {
+            background: linear-gradient(135deg, rgba(24, 24, 24, 0.9), rgba(18, 18, 18, 0.9));
+            border: 1px solid rgba(255, 140, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            border-color: var(--orange);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(255, 140, 0, 0.2);
+        }
+
+        /* Скриншоты */
+        .screenshot-card {
+            overflow: hidden;
+            position: relative;
+        }
+
+        .screenshot-card img {
+            transition: transform 0.4s ease;
+        }
+
+        .screenshot-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .screenshot-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(8, 8, 8, 0.9), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            display: flex;
+            align-items: flex-end;
+            padding: 1.5rem;
+        }
+
+        .screenshot-card:hover .screenshot-overlay {
+            opacity: 1;
+        }
+
+        /* Кнопки */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--orange), var(--orange-light));
+            transition: all 0.3s ease;
+            color: black !important;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255, 140, 0, 0.4);
+        }
+
+        .btn-secondary {
+            border: 2px solid var(--orange);
+            color: var(--orange);
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: var(--orange);
+            color: black;
+            box-shadow: 0 10px 30px rgba(255, 140, 0, 0.3);
+        }
+
+        /* Аккордеон */
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .accordion-item.active .accordion-content {
+            max-height: 500px;
+        }
+
+        .accordion-item.active .accordion-icon {
+            transform: rotate(180deg);
+        }
+
+        /* Шаги */
+        .step-number {
+            background: linear-gradient(135deg, var(--orange), var(--orange-light));
+            color: black;
+        }
+
+        /* Хедер */
+        header {
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            background: rgba(8, 8, 8, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Мобильное меню */
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+
+        /* Кубические элементы декора */
+        .cube {
+            position: absolute;
+            border: 2px solid;
+            opacity: 0.15;
+            animation: rotateCube 20s linear infinite;
+        }
+
+        @keyframes rotateCube {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Скроллбар */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--dark);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--orange);
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="bg-[#080808] text-white overflow-x-hidden">
+
+    <!-- Частицы фона -->
+    <div class="particles fixed inset-0 z-0" id="particles"></div>
+
+    <!-- ========== ХЕДЕР ========== -->
+    <header id="header" class="fixed top-0 left-0 right-0 z-50 py-4">
+        <div class="container mx-auto px-4 flex items-center justify-between">
+            <!-- Логотип -->
+            <a href="#" class="flex items-center gap-3 text-2xl font-bold glitch">
+                <img src="imgs/favicon-256x256.png" alt="VapetClient Logo" class="w-10 h-10 rounded-lg shadow-lg shadow-[#FF8C00]/20">
+                <span><span class="text-[#FF8C00]">Vapet</span><span class="text-white">Client</span></span>
+            </a>
+
+            <!-- Навигация (десктоп) -->
+            <nav class="hidden md:flex items-center space-x-8">
+                <a href="#home" class="hover:text-[#FF8C00] transition-colors">Главная</a>
+                <a href="#features" class="hover:text-[#FF8C00] transition-colors">Возможности</a>
+                <a href="#screenshots" class="hover:text-[#FF8C00] transition-colors">Скриншоты</a>
+                <a href="#download" class="hover:text-[#FF8C00] transition-colors">Скачать</a>
+                <a href="#faq" class="hover:text-[#FF8C00] transition-colors">FAQ</a>
+            </nav>
+
+            <!-- Кнопка мобильного меню -->
+            <button id="menuBtn" class="md:hidden text-2xl">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Мобильное меню -->
+        <div id="mobileMenu" class="mobile-menu fixed top-0 right-0 w-64 h-full bg-[#121212] z-50 p-6">
+            <button id="closeMenu" class="absolute top-4 right-4 text-2xl">
+                <i class="fas fa-times"></i>
+            </button>
+            <nav class="flex flex-col space-y-6 mt-12">
+                <a href="#home" class="text-lg hover:text-[#FF8C00] transition-colors">Главная</a>
+                <a href="#features" class="text-lg hover:text-[#FF8C00] transition-colors">Возможности</a>
+                <a href="#screenshots" class="text-lg hover:text-[#FF8C00] transition-colors">Скриншоты</a>
+                <a href="#download" class="text-lg hover:text-[#FF8C00] transition-colors">Скачать</a>
+                <a href="#faq" class="text-lg hover:text-[#FF8C00] transition-colors">FAQ</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ========== HERO СЕКЦИЯ ========== -->
+    <section id="home" class="min-h-screen flex items-center justify-center relative overflow-hidden">
+        <!-- Фоновые декоративные элементы -->
+        <div class="absolute inset-0 bg-gradient-to-br from-[#121212] via-[#080808] to-[#121212]"></div>
+        <div class="cube w-32 h-32 border-[#FF8C00] top-20 left-10"></div>
+        <div class="cube w-48 h-48 border-white bottom-20 right-20" style="animation-delay: -5s;"></div>
+        
+        <!-- Градиентные круги -->
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-[#FF8C00] rounded-full opacity-5 blur-3xl"></div>
+
+        <div class="container mx-auto px-4 text-center relative z-10">
+            <h1 class="text-5xl md:text-7xl font-extrabold mb-6 fade-in">
+                <span class="gradient-text">VapetClient</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-300 mb-4 fade-in" style="transition-delay: 0.2s;">
+                Новый уровень игры в Minecraft
+            </p>
+            <p class="text-lg text-gray-400 max-w-2xl mx-auto mb-10 fade-in" style="transition-delay: 0.4s;">
+                Мощный клиент с расширенными возможностями, оптимизацией и удобным интерфейсом для вашей игры.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center fade-in" style="transition-delay: 0.6s;">
+                <a href="#download" class="btn-primary px-8 py-4 rounded-xl font-semibold text-lg inline-flex items-center justify-center gap-2">
+                    <i class="fas fa-download"></i> Скачать
+                </a>
+                <a href="#features" class="btn-secondary px-8 py-4 rounded-xl font-semibold text-lg inline-flex items-center justify-center gap-2">
+                    <i class="fas fa-arrow-right"></i> Узнать больше
+                </a>
+            </div>
+
+            <!-- Кубик Minecraft стилизованный -->
+            <div class="mt-16 float">
+                <div class="w-24 h-24 mx-auto relative">
+                    <div class="absolute inset-0 bg-gradient-to-br from-[#FF8C00] to-black rounded-lg transform rotate-12 opacity-50 border border-[#FF8C00]"></div>
+                    <div class="absolute inset-2 bg-[#121212] rounded-lg flex items-center justify-center">
+                        <i class="fas fa-cube text-4xl text-[#FF8C00]"></i>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ========== ВОЗМОЖНОСТИ ========== -->
+    <section id="features" class="py-24 relative">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 fade-in">
+                    <span class="gradient-text">Возможности</span>
+                </h2>
+                <p class="text-gray-400 text-lg max-w-2xl mx-auto fade-in">
+                    VapetClient предоставляет всё необходимое для комфортной и эффективной игры
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Карточка 1 -->
+                <div class="feature-card p-6 rounded-2xl fade-in">
+                    <div class="w-14 h-14 bg-gradient-to-br from-[#FF8C00] to-[#FFA500] rounded-xl flex items-center justify-center mb-4">
+                        <i class="fas fa-rocket text-2xl text-black"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Boost FPS</h3>
+                    <p class="text-gray-400">Оптимизация клиента для максимальной производительности. Играй без просадок FPS даже на слабых ПК.</p>
+                </div>
+
+                <!-- Карточка 2 -->
+                <div class="feature-card p-6 rounded-2xl fade-in" style="transition-delay: 0.1s;">
+                    <div class="w-14 h-14 bg-gradient-to-br from-[#333333] to-[#444444] rounded-xl flex items-center justify-center mb-4">
+                        <i class="fas fa-layer-group text-2xl text-[#FF8C00]"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Модули и HUD</h3>
+                    <p class="text-gray-400">Настраиваемые модули, оверлеи, информация на экране. Полный контроль над интерфейсом.</p>
+                </div>
+
+                <!-- Карточка 3 -->
+                <div class="feature-card p-6 rounded-2xl fade-in" style="transition-delay: 0.2s;">
+                    <div class="w-14 h-14 bg-gradient-to-br from-[#FF8C00] to-[#333333] rounded-xl flex items-center justify-center mb-4">
+                        <i class="fas fa-sliders-h text-2xl text-black"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Удобный интерфейс</h3>
+                    <p class="text-gray-400">Интуитивные меню и гибкие настройки. Всё под рукой, всё понятно с первого взгляда.</p>
+                </div>
+
+                <!-- Карточка 4 -->
+                <div class="feature-card p-6 rounded-2xl fade-in" style="transition-delay: 0.3s;">
+                    <div class="w-14 h-14 bg-gradient-to-br from-[#333333] to-[#FF8C00] rounded-xl flex items-center justify-center mb-4">
+                        <i class="fas fa-puzzle-piece text-2xl text-[#FF8C00]"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Совместимость</h3>
+                    <p class="text-gray-400">Работа с популярными версиями Minecraft. Поддержка от 1.8 до последних релизов.</p>
+                </div>
+
+                <!-- Карточка 5 -->
+                <div class="feature-card p-6 rounded-2xl fade-in" style="transition-delay: 0.4s;">
+                    <div class="w-14 h-14 bg-gradient-to-br from-[#FF8C00] to-[#FFA500] rounded-xl flex items-center justify-center mb-4">
+                        <i class="fas fa-bolt text-2xl text-black"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Без лагов</h3>
+                    <p class="text-gray-400">Стабильная работа и плавный геймплей. Оптимизированный код для лучшего опыта.</p>
+                </div>
+
+                <!-- Карточка 6 -->
+                <div class="feature-card p-6 rounded-2xl fade-in" style="transition-delay: 0.5s;">
+                    <div class="w-14 h-14 bg-gradient-to-br from-[#333333] to-[#111111] rounded-xl flex items-center justify-center mb-4">
+                        <i class="fas fa-shield-alt text-2xl text-[#FF8C00]"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Безопасность</h3>
+                    <p class="text-gray-400">Регулярные обновления и защита от обнаружения. Играй уверенно и безопасно.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== СКРИНШОТЫ ========== -->
+    <section id="screenshots" class="py-24 bg-[#050505]">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 fade-in">
+                    <span class="gradient-text">Скриншоты</span>
+                </h2>
+                <p class="text-gray-400 text-lg max-w-2xl mx-auto fade-in">
+                    Посмотрите, как выглядит VapetClient в действии
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="screenshot-card rounded-2xl overflow-hidden fade-in">
+                    <div class="aspect-video bg-[#121212] flex items-center justify-center border border-white/5">
+                        <i class="fas fa-image text-5xl text-gray-800"></i>
+                    </div>
+                    <div class="screenshot-overlay">
+                        <span class="text-white font-semibold">Главное меню</span>
+                    </div>
+                </div>
+                <div class="screenshot-card rounded-2xl overflow-hidden fade-in" style="transition-delay: 0.1s;">
+                    <div class="aspect-video bg-[#121212] flex items-center justify-center border border-white/5">
+                        <i class="fas fa-cog text-5xl text-gray-800"></i>
+                    </div>
+                    <div class="screenshot-overlay">
+                        <span class="text-white font-semibold">Настройки модулей</span>
+                    </div>
+                </div>
+                <div class="screenshot-card rounded-2xl overflow-hidden fade-in" style="transition-delay: 0.2s;">
+                    <div class="aspect-video bg-[#121212] flex items-center justify-center border border-white/5">
+                        <i class="fas fa-gamepad text-5xl text-gray-800"></i>
+                    </div>
+                    <div class="screenshot-overlay">
+                        <span class="text-white font-semibold">Интерфейс в игре</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== КАК НАЧАТЬ ========== -->
+    <section id="howto" class="py-24 relative">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 fade-in">
+                    <span class="gradient-text">Как играть</span>
+                </h2>
+                <p class="text-gray-400 text-lg max-w-2xl mx-auto fade-in">
+                    Всего 4 простых шага до начала игры с VapetClient
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Шаг 1 -->
+                <div class="text-center fade-in">
+                    <div class="flex items-center justify-center text-2xl font-bold mx-auto mb-6">
+                        1
+                    </div>
+                    <div class="w-20 h-20 bg-[#1A1A2E] rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-download text-3xl text-[#FF8C00]"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Скачайте</h3>
+                    <p class="text-gray-400">Скачайте VapetClient с нашего сайта</p>
+                </div>
+
+                <!-- Шаг 2 -->
+                <div class="text-center fade-in" style="transition-delay: 0.1s;">
+                    <div class="flex items-center justify-center text-2xl font-bold mx-auto mb-6">
+                        2
+                    </div>
+                    <div class="w-20 h-20 bg-[#1A1A2E] rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-folder-open text-3xl text-[#FF8C00]"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Распакуйте</h3>
+                    <p class="text-gray-400">Распакуйте архив на рабочий стол</p>
+                </div>
+
+                <!-- Шаг 3 -->
+                <div class="text-center fade-in" style="transition-delay: 0.2s;">
+                    <div class="flex items-center justify-center text-2xl font-bold mx-auto mb-6">
+                        3
+                    </div>
+                    <div class="w-20 h-20 bg-[#1A1A2E] rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-play text-3xl text-[#FF8C00]"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Запустите</h3>
+                    <p class="text-gray-400">Запустите файл VapetClient.exe и следуйте инструкциям</p>
+                </div>
+
+                <!-- Шаг 4 -->
+                <div class="text-center fade-in" style="transition-delay: 0.3s;">
+                    <div class="items-center justify-center text-2xl font-bold mx-auto mb-6">
+                        4
+                    </div>
+                    <div class="w-20 h-20 bg-[#1A1A2E] rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-cogs text-3xl text-[#FF8C00]"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Настройте</h3>
+                    <p class="text-gray-400">Настройте модули под себя и играйте</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== СКАЧАТЬ ========== -->
+    <section id="download" class="py-24 relative overflow-hidden bg-[#0a0a0a]">
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 fade-in">
+                    <span class="gradient-text">Скачать VapetClient</span>
+                </h2>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-4 mb-12 fade-in">
+                <a href="VapetClient.rar" download class="btn-primary px-10 py-5 rounded-xl font-semibold text-xl inline-flex items-center gap-3 justify-center neon-box-orange">
+                    <i class="fab fa-windows text-3xl"></i> Скачать для Windows
+                </a>
+            </div>
+
+            <!-- Информация о версии -->
+            <div class="max-w-xl mx-auto bg-[#121212] rounded-2xl p-6 fade-in border border-[#FF8C00]/10">
+                <div class="flex items-center justify-between mb-4 pb-4 border-b border-white/5">
+                    <span class="text-gray-400">Текущая версия:</span>
+                    <span class="text-[#FF8C00] font-semibold">v2.5.1</span>
+                </div>
+                <div class="flex items-center justify-between mb-4 pb-4 border-b border-gray-700">
+                    <span class="text-gray-400">Дата обновления:</span>
+                    <span class="font-semibold">15 января 2025</span>
+                </div>
+                <div>
+                    <span class="text-gray-400 block mb-3">Основные изменения:</span>
+                    <ul class="space-y-2">
+                        <li class="flex items-center gap-2">
+                            <i class="fas fa-check text-[#FF8C00]"></i>
+                            <span>Улучшена производительность на 30%</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="fas fa-check text-[#FF8C00]"></i>
+                            <span>Добавлены новые модули</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="fas fa-check text-[#FF8C00]"></i>
+                            <span>Исправлены баги в HUD</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FAQ ========== -->
+    <section id="faq" class="py-24">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 fade-in">
+                    <span class="gradient-text">Частые вопросы</span>
+                </h2>
+            </div>
+
+            <div class="max-w-3xl mx-auto space-y-4">
+                <!-- 1 вопрос -->
+                <div class="accordion-item bg-[#121212] rounded-xl overflow-hidden fade-in border border-white/5">
+                    <button class="accordion-btn w-full p-6 text-left flex items-center justify-between">
+                        <span class="font-semibold text-lg">Безопасен ли VapetClient?</span>
+                        <i class="accordion-icon fas fa-chevron-down text-[#FF8C00] transition-transform"></i>
+                    </button>
+                    <div class="accordion-content px-6">
+                        <p class="text-gray-400 pb-6">
+                            Да, VapetClient полностью безопасен. Мы регулярно обновляем клиент и проводим проверки безопасности. Клиент не содержит вирусов, майнеров или другого вредоносного ПО. Вы можете проверить это с помощью любого антивируса.
+                        </p>
+                    </div>
+                </div>
+                <!-- 2 вопрос -->
+                <div class="accordion-item bg-[#121212] rounded-xl overflow-hidden fade-in" style="transition-delay: 0.1s;">
+                    <button class="accordion-btn w-full p-6 text-left flex items-center justify-between">
+                        <span class="font-semibold text-lg">На каких версиях Minecraft работает клиент?</span>
+                        <i class="accordion-icon fas fa-chevron-down text-[#FF8C00] transition-transform"></i>
+                    </button>
+                    <div class="accordion-content px-6">
+                        <p class="text-gray-400 pb-6">
+                            VapetClient поддерживает версии Minecraft от 1.8.x до 1.20.x. Мы стараемся выпускать обновления для новых версий игры в кратчайшие сроки после их официального релиза.
+                        </p>
+                    </div>
+                </div>
+                <!-- 3 вопрос -->
+                 <div class="accordion-item bg-[#121212] rounded-xl overflow-hidden fade-in" style="transition-delay: 0.2s;">
+                    <button class="accordion-btn w-full p-6 text-left flex items-center justify-between">
+                        <span class="font-semibold text-lg">Как обновить VapetClient?</span>
+                        <i class="accordion-icon fas fa-chevron-down text-[#FF8C00] transition-transform"></i>
+                    </button>
+                    <div class="accordion-content px-6">
+                        <p class="text-gray-400 pb-6">
+                            Обновление происходит автоматически при запуске клиента, если доступна новая версия. Также вы можете скачать последнюю версию вручную с нашего сайта и установить её поверх существующей.
+                        </p>
+                    </div>
+                </div>
+                <!-- 4 вопрос -->
+                 <div class="accordion-item bg-[#121212] rounded-xl overflow-hidden fade-in" style="transition-delay: 0.3s;">
+                    <button class="accordion-btn w-full p-6 text-left flex items-center justify-between">
+                        <span class="font-semibold text-lg">К кому обратиться при проблемах?</span>
+                        <i class="accordion-icon fas fa-chevron-down text-[#FF8C00] transition-transform"></i>
+                    </button>
+                    <div class="accordion-content px-6">
+                        <p class="text-gray-400 pb-6">
+                            При возникновении любых проблем вы можете обратиться в нашу службу поддержки написав нам в Telegram или написать на электронную почту. Мы стараемся отвечать в течение 24 часов.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Контакты -->
+            <div class="mt-16 text-center fade-in">
+                <h3 class="text-2xl font-bold mb-6">Связаться с нами</h3>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <a href="https://t.me/PodderzhkaVapetClientBot" target="_blank" class="bg-[#FF8C00] hover:bg-[#006699] px-6 py-3 rounded-xl font-semibold inline-flex items-center gap-2 transition-all">
+                        <i class="fab fa-telegram text-xl"></i> Telegram
+                    </a>
+                    <a href="mailto:vapetclient@gmail.com" class="bg-[#121212] border border-white/10 px-6 py-3 rounded-xl font-semibold inline-flex items-center gap-2 transition-all">
+                        <i class="fas fa-envelope text-xl"></i> Email
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== ФУТЕР ========== -->
+    <footer class="py-12 bg-[#050505] border-t border-white/5">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="text-center md:text-left">
+                    <a href="#" class="flex items-center justify-center md:justify-start gap-3 text-2xl font-bold">
+                        <img src="imgs/favicon-256x256.png" alt="VapetClient Logo" class="w-8 h-8 rounded-md">
+                        <span><span class="text-[#FF8C00]">Vapet</span><span class="text-white">Client</span></span>
+                    </a>
+                    <p class="text-gray-600 text-sm mt-2">
+                        © 2025 VapetClient. Все права защищены.
+                    </p>
+                </div>
+                <div class="flex gap-4">
+                    <a href="https://t.me/PodderzhkaVapetClientBot" target="_blank" class="w-10 h-10 bg-[#121212] rounded-lg flex items-center justify-center hover:text-[#FF8C00] transition-colors">
+                        <i class="fab fa-telegram"></i>
+                    </a>
+                    <a href="https://youtube.com/@VapetClient" target="_blank" class="w-10 h-10 bg-[#121212] rounded-lg flex items-center justify-center hover:text-[#FF8C00] transition-colors">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 8 + 's';
+                particle.style.background = Math.random() > 0.5 ? '#FF8C00' : '#444444';
+                container.appendChild(particle);
+            }
+        }
+        createParticles();
+
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) header.classList.add('scrolled');
+            else header.classList.remove('scrolled');
+        });
+
+        const menuBtn = document.getElementById('menuBtn');
+        const closeMenu = document.getElementById('closeMenu');
+        const mobileMenu = document.getElementById('mobileMenu');
+        menuBtn.onclick = () => mobileMenu.classList.add('active');
+        closeMenu.onclick = () => mobileMenu.classList.remove('active');
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.onclick = function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    mobileMenu.classList.remove('active');
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            };
+        });
+
+        const fadeObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.fade-in').forEach(el => fadeObserver.observe(el));
+
+        document.querySelectorAll('.accordion-btn').forEach(btn => {
+            btn.onclick = () => {
+                const item = btn.parentElement;
+                const isActive = item.classList.contains('active');
+                document.querySelectorAll('.accordion-item').forEach(el => el.classList.remove('active'));
+                if (!isActive) item.classList.add('active');
+            };
+        });
+
+        // Аналитика и сбор данных отключены
+    </script>
+</body>
+</html>
